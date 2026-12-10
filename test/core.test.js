@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('assert'); const L=require('../src/core.js'); let n=0; const t=(name,fn)=>{fn();n++;console.log('ok',name);};
+t('sample analyzes',()=>{const a=L.analyze(L.sampleSnapshot());assert(a.neurons===64&&a.health>=0&&a.health<=100);});
+t('planted copy pair detected',()=>{const a=L.analyze(L.sampleSnapshot());assert(a.copyPairs.some(p=>p.cosine>=0.99));});
+t('csv parse',()=>{const s=L.parseSnapshot('uid,hotkey,stake,incentive,active,validator\n0,a,100,0.5,true,false\n1,b,50,0.2,true,false');assert(s.neurons.length===2);});
+t('json parse',()=>{const s=L.parseSnapshot('{"netuid":7,"neurons":[{"uid":0,"stake":10,"incentive":1}]}');assert(s.netuid===7);});
+t('bad input throws',()=>assert.throws(()=>L.parseSnapshot('{"neurons":[]}')));
+t('rewards normalize',()=>{for(const m of ['proportional','softmax','clipped','rank']){const r=L.simulateRewards([3,2,1,0],m);assert(Math.abs(r.reduce((a,b)=>a+b,0)-1)<1e-9,m);}});
+t('clipped caps share',()=>{const r=L.simulateRewards([100,1,1,1,1,1,1,1,1,1,1],'clipped',{cap:0.1});assert(Math.max(...r)<=0.100001);});
+t('gini bounds',()=>{assert(L._internals.gini([1,1,1])===0);assert(L._internals.gini([0,0,10])>0.5);});
+t('gaming tests run',()=>{const g=L.gamingTests([5,4,3,2,1,1,1,1]);assert(g.collusion.inflatedShare>g.collusion.baseShare);});
+t('report markdown',()=>{const s=L.sampleSnapshot();const md=L.reportMarkdown(L.analyze(s),L.gamingTests([1,2,3]));assert(md.includes('Health score'));});
+console.log(n+' tests passed');
