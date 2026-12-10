@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subnet Stress Lab — Bittensor incentive & health simulator</title><link rel="stylesheet" href="src/style.css"></head>
+<body><header><h1>τ Subnet Stress Lab</h1><p>Offline health checks & incentive-mechanism stress tests for Bittensor subnets. No wallet, no network, no keys.</p></header>
+<main>
+<section class="card"><h2>1 · Load a metagraph snapshot</h2>
+<p>Paste JSON/CSV (<code>uid,hotkey,stake,incentive,emission,trust,active,validator,weights</code>), upload a file, or use the labelled sample fixture.</p>
+<textarea id="input" rows="6" placeholder='{"netuid":1,"neurons":[...]}'></textarea>
+<div class="row"><button id="sample">Load sample fixture</button><input type="file" id="file" accept=".json,.csv,.txt"><button id="run" class="primary">Analyze</button></div>
+<p id="err" class="err"></p></section>
+<section class="card" id="results" hidden><h2>2 · Health report</h2><div id="metrics" class="grid"></div>
+<canvas id="chart" width="880" height="240"></canvas><ul id="findings"></ul>
+<h3>Top miners</h3><table id="top"><thead><tr><th>UID</th><th>Hotkey</th><th>Incentive</th><th>Emission</th><th>Trust</th></tr></thead><tbody></tbody></table></section>
+<section class="card" id="sim" hidden><h2>3 · Incentive mechanism simulator</h2>
+<p>Same miner scores, four reward rules. Watch who wins — and what gaming does to each rule.</p>
+<div class="row"><label>Mechanism <select id="mech"><option>proportional</option><option>softmax</option><option>clipped</option><option>rank</option></select></label>
+<button id="simulate" class="primary">Simulate</button><button id="export">Export Markdown report</button></div>
+<div id="simout"></div><div id="gaming"></div></section>
+</main><footer>Built for the 2026 Bittensor Global Hackathon · Track 2 Tools & Infrastructure · Sample data is a synthetic fixture, not live chain data.</footer>
+<script src="src/core.js"></script><script src="src/app.js"></script></body></html>

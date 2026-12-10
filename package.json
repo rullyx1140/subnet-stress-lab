@@ -1,0 +1,1 @@
+{"description":"Offline health checks and incentive-mechanism stress tests for Bittensor subnets","license":"MIT","name":"subnet-stress-lab","scripts":{"start":"python3 -m http.server 8000","test":"node test/core.test.js"},"version":"1.0.0"}
